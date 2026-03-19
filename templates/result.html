@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | Salary Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">💼 Salary Predictor</div>
+        <div class="nav-links">
+            <a href="/">Predict</a>
+            <a href="/history">History</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Prediction Result</h1>
+        <p>Here's your estimated salary range</p>
+    </div>
+
+    <div class="container">
+        <div class="card result-card">
+
+            <div class="result-badge">
+                <span class="result-label">Predicted Salary</span>
+                <span class="result-value">₹{{ salary }} LPA</span>
+            </div>
+
+            <div class="result-details">
+                <h3>📋 Input Summary</h3>
+                <table class="details-table">
+                    <tr><td>👤 Name</td><td><strong>{{ name }}</strong></td></tr>
+                    <tr><td>🎓 Education</td><td>{{ education }}</td></tr>
+                    <tr><td>💼 Job Role</td><td>{{ job_role }}</td></tr>
+                    <tr><td>📅 Experience</td><td>{{ years_exp }} years</td></tr>
+                    <tr><td>🛠️ Skills</td><td>{{ num_skills }}</td></tr>
+                    <tr><td>📁 Projects</td><td>{{ num_projects }}</td></tr>
+                </table>
+            </div>
+
+            <p class="save-note">✅ This prediction has been saved to the database.</p>
+
+            <div class="result-actions">
+                <a href="/" class="btn-primary">🔄 Predict Again</a>
+                <a href="/history" class="btn-secondary">📜 View History</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built by <strong>Birudev Yele</strong> | Flask + Scikit-learn + MySQL</p>
+    </footer>
+
+</body>
+</html>

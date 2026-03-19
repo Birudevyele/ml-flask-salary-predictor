@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">💼 Salary Predictor</div>
+        <div class="nav-links">
+            <a href="/" class="active">Predict</a>
+            <a href="/history">History</a>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Smart Salary Prediction System</h1>
+        <p>Predict salaries using Machine Learning models</p>
+    </div>
+
+    <!-- Prediction Form -->
+    <div class="container">
+        <div class="card">
+            <h2>Enter Your Professional Details</h2>
+            <form action="/predict" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="e.g. Birudev Babasaheb Yele" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="years_experience">Work Experience (Years)</label>
+                        <input type="number" id="years_experience"
+                               name="years_experience" min="0" max="30"
+                               placeholder="e.g. 2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="num_skills">Number of Skills</label>
+                        <input type="number" id="num_skills"
+                               name="num_skills" min="1" max="20"
+                               placeholder="e.g. 8" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="education">Highest Education</label>
+                        <select id="education" name="education" required>
+                            <option value="" disabled selected>Select Education</option>
+                            {% for edu in education_options %}
+                                <option value="{{ edu }}">{{ edu }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job_role">Job Role</label>
+                        <select id="job_role" name="job_role" required>
+                            <option value="" disabled selected>Select Role</option>
+                            {% for role in job_role_options %}
+                                <option value="{{ role }}">{{ role }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="num_projects">Number of Completed Projects</label>
+                    <input type="number" id="num_projects"
+                           name="num_projects" min="0" max="20"
+                           placeholder="e.g. 4" required>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    🔍 Predict Salary
+                </button>
+            </form>
+        </div>
+
+        
+    </div>
+
+    <footer>
+        <p>Built by <strong>Birudev Yele</strong> </p>
+    </footer>
+
+</body>
+</html>

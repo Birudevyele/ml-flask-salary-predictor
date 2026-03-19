@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | Salary Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">💼 Salary Predictor</div>
+        <div class="nav-links">
+            <a href="/">Predict</a>
+            <a href="/history" class="active">History</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Prediction History</h1>
+        <p>All past predictions stored in MySQL</p>
+    </div>
+
+    <div class="container">
+        {% if predictions %}
+        <div class="card">
+            <h2>📊 {{ predictions|length }} Prediction(s) Found</h2>
+            <div class="table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Education</th>
+                            <th>Job Role</th>
+                            <th>Exp (Yrs)</th>
+                            <th>Skills</th>
+                            <th>Projects</th>
+                            <th>Salary (LPA)</th>
+                            <th>Predicted At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for pred in predictions %}
+                        <tr>
+                            <td>{{ pred.id }}</td>
+                            <td><strong>{{ pred.name }}</strong></td>
+                            <td>{{ pred.education }}</td>
+                            <td>{{ pred.job_role }}</td>
+                            <td>{{ pred.years_experience }}</td>
+                            <td>{{ pred.num_skills }}</td>
+                            <td>{{ pred.num_projects }}</td>
+                            <td><span class="salary-badge">₹{{ pred.predicted_salary }}</span></td>
+                            <td>{{ pred.predicted_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+                            <td>
+                                <form action="/delete/{{ pred.id }}" method="POST"
+                                      onsubmit="return confirm('Delete this record?');">
+                                    <button type="submit" class="btn-delete">🗑️</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="card empty-card">
+            <h3>📭 No Predictions Yet</h3>
+            <p>Go ahead and make your first prediction!</p>
+            <a href="/" class="btn-primary">🔍 Predict Now</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>Built by <strong>Birudev Yele</strong> | Flask + Scikit-learn + MySQL</p>
+    </footer>
+
+</body>
+</html>
