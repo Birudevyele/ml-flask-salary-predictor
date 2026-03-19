@@ -131,9 +131,10 @@ curl -X POST http://localhost:5000/api/predict \
 ## 👤 Author
 
 **Birudev Yele**
-- 🔗 [LinkedIn]([https://linkedin.com](https://www.linkedin.com/in/birudev-yele-a26a3319b/))
-- 💻 [GitHub]([https://github.com](https://github.com/Birudevyele))
+- 🔗 [LinkedIn](https://www.linkedin.com/in/birudev-yele-a26a3319b/)
+- 💻 [GitHub](https://github.com/Birudevyele)
 - 📧 birudevyele2000@gmail.com
+
 
 ---
 
